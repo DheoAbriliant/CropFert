@@ -7,7 +7,7 @@
 from google.colab import drive
 drive.mount('/content/drive')
 file_path = "/content/drive/MyDrive/DataMining/"
-df_original = pd.read_csv(file_path + "crop_fertilizer_dataset.csv")
+df_original = pd.read_csv(file_path + "crop_fertilizer_dataset.csv")
 
 # Mapping Soil_color
 le_soil = LabelEncoder()
