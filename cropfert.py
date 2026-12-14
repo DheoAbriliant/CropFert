@@ -3,8 +3,6 @@
 # Mari kita buat mapping manual atau menggunakan encoder jika masih menyimpan state-nya.
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
 
-from sklearn.preprocessing import LabelEncoder
-
 # Membaca ulang data asli untuk fitting label encoder agar mapping teks akurat
 df_original = pd.read_csv(file_path + "crop_fertilizer_dataset.csv")
 
