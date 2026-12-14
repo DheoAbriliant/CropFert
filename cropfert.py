@@ -1,5 +1,3 @@
-from IPython.display import display, clear_output
-
 # Mempersiapkan pemetaan LabelEncoder kembali ke teks asli jika diperlukan
 # Karena kita perlu menampilkan hasil prediksi dalam bentuk kategori asli teks
 # Mari kita buat mapping manual atau menggunakan encoder jika masih menyimpan state-nya.
