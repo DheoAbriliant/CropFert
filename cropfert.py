@@ -11,7 +11,7 @@ df_original = pd.read_csv(file_path + "crop_fertilizer_dataset.csv")
 
 # Mapping Soil_color
 le_soil = LabelEncoder()
-le_soil.fit(df_original['Soil_color'].replace('Red ', 'Red'))
+le_soil.fit(df_original['Soil_color'].replace('Red ', 'Red'))
 
 # Mapping Crop
 le_crop = LabelEncoder()
@@ -32,19 +32,19 @@ le_fert.fit(df_original['Fertilizer'])
 # --- Membuat Komponen GUI ---
 style = {'description_width': 'initial'}
 
-soil_color_select = widgets.Dropdown(
+soil_color_select = widgets.Dropdown(
     options=list(le_soil.classes_),
     value='Black',
     description='Soil Color:',
     style=style
 )
 
-nitrogen_slider = widgets.IntSlider(value=80, min=0, max=200, step=1, description='Nitrogen (N):', style=style)
-phosphorus_slider = widgets.IntSlider(value=50, min=0, max=200, step=1, description='Phosphorus (P):', style=style)
-potassium_slider = widgets.IntSlider(value=100, min=0, max=200, step=1, description='Potassium (K):', style=style)
-ph_slider = widgets.FloatSlider(value=6.5, min=0.0, max=14.0, step=0.1, description='pH:', style=style)
-rainfall_slider = widgets.IntSlider(value=1000, min=0, max=3000, step=50, description='Rainfall (mm):', style=style)
-temperature_slider = widgets.IntSlider(value=25, min=0, max=50, step=1, description='Temperature (°C):', style=style)
+nitrogen_slider = widgets.IntSlider(value=80, min=0, max=200, step=1, description='Nitrogen (N):', style=style)
+phosphorus_slider = widgets.IntSlider(value=50, min=0, max=200, step=1, description='Phosphorus (P):', style=style)
+potassium_slider = widgets.IntSlider(value=100, min=0, max=200, step=1, description='Potassium (K):', style=style)
+ph_slider = widgets.FloatSlider(value=6.5, min=0.0, max=14.0, step=0.1, description='pH:', style=style)
+rainfall_slider = widgets.IntSlider(value=1000, min=0, max=3000, step=50, description='Rainfall (mm):', style=style)
+temperature_slider = widgets.IntSlider(value=25, min=0, max=50, step=1, description='Temperature (°C):', style=style)
 
 predict_button = widgets.Button(
     description='Predict Crop & Fertilizer',
