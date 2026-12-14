@@ -10,27 +10,27 @@ file_path = "/content/drive/MyDrive/DataMining/"
 df_original = pd.read_csv(file_path + "crop_fertilizer_dataset.csv")
 
 # Mapping Soil_color
-le_soil = LabelEncoder()
-le_soil.fit(df_original['Soil_color'].replace('Red ', 'Red'))
+le_soil = LabelEncoder()
+le_soil.fit(df_original['Soil_color'].replace('Red ', 'Red'))
 
 # Mapping Crop
-le_crop = LabelEncoder()
-df_orig_crop = df_original['Crop'].replace({
-    'Gram': 'Chickpea',
-    'Jowar': 'Sorghum',
-    'Masoor': 'Redlentil',
-    'Moong': 'Mungbean',
-    'Tur': 'Pigeonpea',
-    'Urad': 'Blacklentil'
+le_crop = LabelEncoder()
+df_orig_crop = df_original['Crop'].replace({
+    'Gram': 'Chickpea',
+    'Jowar': 'Sorghum',
+    'Masoor': 'Redlentil',
+    'Moong': 'Mungbean',
+    'Tur': 'Pigeonpea',
+    'Urad': 'Blacklentil'
 })
 le_crop.fit(df_orig_crop)
 
 # Mapping Fertilizer
-le_fert = LabelEncoder()
+le_fert = LabelEncoder()
 le_fert.fit(df_original['Fertilizer'])
 
 # --- Membuat Komponen GUI ---
-style = {'description_width': 'initial'}
+style = {'description_width': 'initial'}
 
 soil_color_select = widgets.Dropdown(
     options=list(le_soil.classes_),
