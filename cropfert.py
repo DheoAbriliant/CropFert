@@ -1,4 +1,3 @@
-import ipywidgets as widgets
 from IPython.display import display, clear_output
 
 # Mempersiapkan pemetaan LabelEncoder kembali ke teks asli jika diperlukan
