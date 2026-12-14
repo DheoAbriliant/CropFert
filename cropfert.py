@@ -4,6 +4,9 @@
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
 
 # Membaca ulang data asli untuk fitting label encoder agar mapping teks akurat
+from google.colab import drive
+drive.mount('/content/drive')
+file_path = "/content/drive/MyDrive/DataMining/"
 df_original = pd.read_csv(file_path + "crop_fertilizer_dataset.csv")
 
 # Mapping Soil_color
