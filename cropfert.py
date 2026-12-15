@@ -2,12 +2,7 @@
 # Karena kita perlu menampilkan hasil prediksi dalam bentuk kategori asli teks
 # Mari kita buat mapping manual atau menggunakan encoder jika masih menyimpan state-nya.
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
-
-# Membaca ulang data asli untuk fitting label encoder agar mapping teks akurat
-from google.colab import drive
-drive.mount('/content/drive')
-file_path = "/content/drive/MyDrive/DataMining/"
-df_original = pd.read_csv(file_path + "crop_fertilizer_dataset.csv")
+df_original = pd.read_csv(https://drive.google.com/file/d/1tASL2c2hHu_AOwpoTsambVkpmFH5mKYC/view?usp=drivesdk)
 
 # Mapping Soil_color
 le_soil = LabelEncoder()
