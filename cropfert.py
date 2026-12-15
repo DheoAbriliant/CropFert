@@ -17,11 +17,11 @@ le_soil.fit(df_original['Soil_color'].replace('Red ', 'Red'))
 le_crop = LabelEncoder()
 df_orig_crop = df_original['Crop'].replace({
     'Gram': 'Chickpea',
-    'Jowar': 'Sorghum',
-    'Masoor': 'Redlentil',
-    'Moong': 'Mungbean',
-    'Tur': 'Pigeonpea',
-    'Urad': 'Blacklentil'
+    'Jowar': 'Sorghum',
+    'Masoor': 'Redlentil',
+    'Moong': 'Mungbean',
+    'Tur': 'Pigeonpea',
+    'Urad': 'Blacklentil'
 })
 le_crop.fit(df_orig_crop)
 
