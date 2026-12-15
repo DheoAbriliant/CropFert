@@ -2,7 +2,7 @@
 # Karena kita perlu menampilkan hasil prediksi dalam bentuk kategori asli teks
 # Mari kita buat mapping manual atau menggunakan encoder jika masih menyimpan state-nya.
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
-import pandas
+import pandas as pd
 
 file_id = "1tASL2c2hHu_AOwpoTsambVkpmFH5mKYC"
 url = f"https://drive.google.com/uc?export=download&id={file_id}"
