@@ -39,8 +39,7 @@ style = {'description_width': 'initial'}
 soil_color_select = st.selectbox(
     options=list(le_soil.classes_),
     index='Black',
-    label='Soil Color:',
-    style=style
+    label='Soil Color:'
 )
 
 nitrogen_slider = widgets.IntSlider(value=80, min=0, max=200, step=1, description='Nitrogen (N):', style=style)
