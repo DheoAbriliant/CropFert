@@ -54,7 +54,6 @@ with st.container(border=True):
 
     if predict_clicked:
         with output_area:
-        clear_output()
 
         # Encode Soil Color input
         soil_encoded = le_soil.transform([soil_color_select.value])[0]
