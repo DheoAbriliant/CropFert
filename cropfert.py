@@ -35,7 +35,7 @@ le_fert.fit(df_original['Fertilizer'])
 # --- Membuat Komponen GUI ---
 style = {'description_width': 'initial'}
 
-soil_color_select = widgets.Dropdown(
+soil_color_select = st.selectbox(
     options=list(le_soil.classes_),
     value='Black',
     description='Soil Color:',
