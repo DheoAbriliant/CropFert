@@ -2,7 +2,10 @@
 # Karena kita perlu menampilkan hasil prediksi dalam bentuk kategori asli teks
 # Mari kita buat mapping manual atau menggunakan encoder jika masih menyimpan state-nya.
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
-df_original = pd.read_csv(https://drive.google.com/file/d/1tASL2c2hHu_AOwpoTsambVkpmFH5mKYC/view?usp=drivesdk)
+file_id = "1tASL2c2hHu_AOwpoTsambVkpmFH5mKYC"
+url = f"https://drive.google.com/uc?export=download&id={file_id}"
+
+df_original = pd.read_csv(url)
 
 # Mapping Soil_color
 le_soil = LabelEncoder()
