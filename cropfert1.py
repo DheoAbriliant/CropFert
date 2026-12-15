@@ -39,6 +39,9 @@ def load_encoders(csv_path: Path):
 
     return le_soil, le_crop, le_fert
 
+import sys, sklearn, numpy, scipy
+st.write("Python:", sys.version)
+st.write("sklearn:", sklearn.__version__, "| numpy:", numpy.__version__, "| scipy:", scipy.__version__)
 
 @st.cache_resource
 def load_models(crop_model_path: Path, fert_model_path: Path):
