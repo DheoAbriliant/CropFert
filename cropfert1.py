@@ -55,17 +55,17 @@ with st.container(border=True):
     if predict_clicked:
 
         # Encode Soil Color input
-        soil_encoded = le_soil.transform([soil_color_select.value])[0]
+        soil_encoded = le_soil.transform([soil_color_select])[0]
 
         # Buat dataframe untuk input
         input_data = pd.DataFrame([[
             soil_encoded,
-            nitrogen_slider.value,
-            phosphorus_slider.value,
-            potassium_slider.value,
-            ph_slider.value,
-            rainfall_slider.value,
-            temperature_slider.value
+            nitrogen_slider,
+            phosphorus_slider,
+            potassium_slider,
+            ph_slider,
+            rainfall_slider,
+            temperature_slider
         ]], columns=['Soil_color', 'Nitrogen', 'Phosphorus', 'Potassium', 'pH', 'Rainfall', 'Temperature'])
 
         # Prediksi menggunakan model yang sudah dilatih
