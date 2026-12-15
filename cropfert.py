@@ -49,16 +49,6 @@ ph_slider = st.slider(value=6.5, min_value=0.0, max_value=14.0, step=0.1, label=
 rainfall_slider = st.slider(value=1000, min_value=0, max_value=3000, step=50, label='Rainfall (mm):')
 temperature_slider = st.slider(value=25, min_value=0, max_value=50, step=1, label='Temperature (°C):')
 
-predict_button = st.button(
-    label='Predict Crop & Fertilizer',
-    type='primary',
-    on_click=on_predict_clicked,
-    help='Klik untuk melakukan prediksi',
-    icon=':material/search:'
-)
-
-output_area = st.empty()
-
 def on_predict_clicked(b):
     with output_area:
         clear_output()
@@ -92,6 +82,16 @@ def on_predict_clicked(b):
         print(f"Tanaman yang Cocok (Crop)     : {pred_crop_name}")
         print(f"Rekomendasi Pupuk (Fertilizer): {pred_fert_name}")
         print("="*40)
+
+predict_button = st.button(
+    label='Predict Crop & Fertilizer',
+    type='primary',
+    on_click=on_predict_clicked,
+    help='Klik untuk melakukan prediksi',
+    icon=':material/search:'
+)
+
+output_area = st.empty()
 
 # Menyusun Tampilan GUI
 gui_layout = st.container([
