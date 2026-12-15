@@ -106,7 +106,7 @@ gui_layout = st.container([
     temperature_slider,
     st.space(10),  # ~10px top margin
     st.column([predict_button]),
-    st.space(10)  # ~10px bottom margin
+    st.space(10),  # ~10px bottom margin
     output_area
 ])
 
