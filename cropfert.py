@@ -50,7 +50,7 @@ rainfall_slider = st.slider(value=1000, min_value=0, max_value=3000, step=50, la
 temperature_slider = st.slider(value=25, min_value=0, max_value=50, step=1, label='Temperature (°C):')
 
 predict_button = st.button(
-    description='Predict Crop & Fertilizer',
+    label='Predict Crop & Fertilizer',
     button_style='success',
     tooltip='Klik untuk melakukan prediksi',
     icon='search'
@@ -104,7 +104,9 @@ gui_layout = st.container([
     ph_slider,
     rainfall_slider,
     temperature_slider,
-    st.column([predict_button], layout=widgets.Layout(margin='10px 0px 10px 0px')),
+    st.space(10),  # ~10px top margin
+    st.column([predict_button]),
+    st.space(10)  # ~10px bottom margin
     output_area
 ])
 
