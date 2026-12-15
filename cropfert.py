@@ -3,6 +3,10 @@
 # Mari kita buat mapping manual atau menggunakan encoder jika masih menyimpan state-nya.
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
 import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 
 file_id = "1tASL2c2hHu_AOwpoTsambVkpmFH5mKYC"
 url = f"https://drive.google.com/uc?export=download&id={file_id}"
