@@ -4,6 +4,7 @@
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
 import pandas as pd
 import numpy as np
+import ipywidgets as widgets
 from sklearn.preprocessing import LabelEncoder
 
 
@@ -35,7 +36,7 @@ le_fert.fit(df_original['Fertilizer'])
 # --- Membuat Komponen GUI ---
 style = {'description_width': 'initial'}
 
-soil_color_select = st.selectbox(
+soil_color_select = widgets.Dropdown(
     options=list(le_soil.classes_),
     value='Black',
     description='Soil Color:',
