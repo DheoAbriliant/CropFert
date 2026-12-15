@@ -93,8 +93,6 @@ def on_predict_clicked(b):
         print(f"Rekomendasi Pupuk (Fertilizer): {pred_fert_name}")
         print("="*40)
 
-predict_button.on_click(on_predict_clicked)
-
 # Menyusun Tampilan GUI
 gui_layout = st.container([
     st.html("<h2>Aplikasi Prediksi Tanaman & Pupuk</h2>"),
