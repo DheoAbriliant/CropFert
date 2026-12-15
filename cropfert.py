@@ -5,6 +5,7 @@
 import pandas as pd
 import numpy as np
 import ipywidgets as widgets
+from ipython.display import display
 from sklearn.preprocessing import LabelEncoder
 
 
