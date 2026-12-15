@@ -104,7 +104,7 @@ gui_layout = st.container([
     rainfall_slider,
     temperature_slider,
     st.space(10),  # ~10px top margin
-    st.column([predict_button]),
+    st.columns([predict_button]),
     st.space(10),  # ~10px bottom margin
     output_area
 ])
