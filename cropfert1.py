@@ -53,37 +53,36 @@ with st.container(border=True):
     st.space(10)
 
     if predict_clicked:
-        with output_area:
 
-            # Encode Soil Color input
-            soil_encoded = le_soil.transform([soil_color_select.value])[0]
+        # Encode Soil Color input
+        soil_encoded = le_soil.transform([soil_color_select.value])[0]
 
-            # Buat dataframe untuk input
-            input_data = pd.DataFrame([[
-                soil_encoded,
-                nitrogen_slider.value,
-                phosphorus_slider.value,
-                potassium_slider.value,
-                ph_slider.value,
-                rainfall_slider.value,
-                temperature_slider.value
-            ]], columns=['Soil_color', 'Nitrogen', 'Phosphorus', 'Potassium', 'pH', 'Rainfall', 'Temperature'])
+        # Buat dataframe untuk input
+        input_data = pd.DataFrame([[
+            soil_encoded,
+            nitrogen_slider.value,
+            phosphorus_slider.value,
+            potassium_slider.value,
+            ph_slider.value,
+            rainfall_slider.value,
+            temperature_slider.value
+        ]], columns=['Soil_color', 'Nitrogen', 'Phosphorus', 'Potassium', 'pH', 'Rainfall', 'Temperature'])
 
-            # Prediksi menggunakan model yang sudah dilatih
-            pred_crop_code = model_crop.predict(input_data)[0]
-            pred_fert_code = model_fertilizer.predict(input_data)[0]
+        # Prediksi menggunakan model yang sudah dilatih
+        pred_crop_code = model_crop.predict(input_data)[0]
+        pred_fert_code = model_fertilizer.predict(input_data)[0]
 
-            # Decode ke nama asli
-            pred_crop_name = le_crop.inverse_transform([pred_crop_code])[0]
-            pred_fert_name = le_fert.inverse_transform([pred_fert_code])[0]
+        # Decode ke nama asli
+        pred_crop_name = le_crop.inverse_transform([pred_crop_code])[0]
+        pred_fert_name = le_fert.inverse_transform([pred_fert_code])[0]
 
-            # Tampilkan Hasil
-            print("="*40)
-            print("        HASIL REKOMENDASI PREDIKSI        ")
-            print("="*40)
-            print(f"Tanaman yang Cocok (Crop)     : {pred_crop_name}")
-            print(f"Rekomendasi Pupuk (Fertilizer): {pred_fert_name}")
-            print("="*40)
+        # Tampilkan Hasil
+        print("="*40)
+        print("        HASIL REKOMENDASI PREDIKSI        ")
+        print("="*40)
+        print(f"Tanaman yang Cocok (Crop)     : {pred_crop_name}")
+        print(f"Rekomendasi Pupuk (Fertilizer): {pred_fert_name}")
+        print("="*40)
         st.success(
             f"Inputs ready — Soil: {soil_color}, N: {nitrogen}, P: {phosphorus}, "
             f"K: {potassium}, pH: {ph}, Rain: {rainfall}, Temp: {temperature}"
