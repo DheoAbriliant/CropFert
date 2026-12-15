@@ -51,7 +51,7 @@ temperature_slider = st.slider(value=25, min_value=0, max_value=50, step=1, labe
 
 predict_button = st.button(
     label='Predict Crop & Fertilizer',
-    button_style='success',
+    type='primary',
     tooltip='Klik untuk melakukan prediksi',
     icon='search'
 )
