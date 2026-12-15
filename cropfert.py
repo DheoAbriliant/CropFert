@@ -53,7 +53,7 @@ predict_button = st.button(
     label='Predict Crop & Fertilizer',
     type='primary',
     help='Klik untuk melakukan prediksi',
-    icon='search'
+    icon=':material/search:'
 )
 
 output_area = st.empty()
