@@ -42,12 +42,12 @@ soil_color_select = st.selectbox(
     label='Soil Color:'
 )
 
-nitrogen_slider = st.slider(value=80, min=0, max=200, step=1, description='Nitrogen (N):', style=style)
-phosphorus_slider = st.slider(value=50, min=0, max=200, step=1, description='Phosphorus (P):', style=style)
-potassium_slider = st.slider(value=100, min=0, max=200, step=1, description='Potassium (K):', style=style)
-ph_slider = st.slider(value=6.5, min=0.0, max=14.0, step=0.1, description='pH:', style=style)
-rainfall_slider = st.slider(value=1000, min=0, max=3000, step=50, description='Rainfall (mm):', style=style)
-temperature_slider = st.slider(value=25, min=0, max=50, step=1, description='Temperature (°C):', style=style)
+nitrogen_slider = st.slider(value=80, min_value=0, max_value=200, step=1, label='Nitrogen (N):')
+phosphorus_slider = st.slider(value=50, min_value=0, max_value=200, step=1, label='Phosphorus (P):')
+potassium_slider = st.slider(value=100, min_value=0, max_value=200, step=1, label='Potassium (K):')
+ph_slider = st.slider(value=6.5, min_value=0.0, max_value=14.0, step=0.1, label='pH:')
+rainfall_slider = st.slider(value=1000, min_value=0, max_value=3000, step=50, label='Rainfall (mm):')
+temperature_slider = st.slider(value=25, min_value=0, max_value=50, step=1, label='Temperature (°C):')
 
 predict_button = st.button(
     description='Predict Crop & Fertilizer',
