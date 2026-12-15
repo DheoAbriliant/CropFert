@@ -39,7 +39,7 @@ style = {'description_width': 'initial'}
 soil_color_select = st.selectbox(
     options=list(le_soil.classes_),
     index='Black',
-    description='Soil Color:',
+    label='Soil Color:',
     style=style
 )
 
