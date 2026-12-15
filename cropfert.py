@@ -5,7 +5,7 @@
 import pandas as pd
 import numpy as np
 import ipywidgets as widgets
-from ipython.display import display
+import streamlit as st
 from sklearn.preprocessing import LabelEncoder
 
 
@@ -110,4 +110,4 @@ gui_layout = widgets.VBox([
     output_area
 ])
 
-display(gui_layout)
+st.write(gui_layout)
