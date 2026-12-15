@@ -4,6 +4,7 @@
 # Kita akan lakukan fit ulang encoder secara lokal untuk mapping balik.
 import pandas as pd
 import numpy as np
+python -m pip install -U scikit-learn
 from sklearn.preprocessing import LabelEncoder
 
 
