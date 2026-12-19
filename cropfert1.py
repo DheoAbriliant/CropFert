@@ -12,8 +12,8 @@ st.set_page_config(
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "crop_fertilizer_dataset.csv"
-CROP_MODEL_PATH = BASE_DIR / "model_crop.pkl"
-FERT_MODEL_PATH = BASE_DIR / "model_fertilizer.pkl"
+CROP_MODEL_PATH = BASE_DIR / "model_crop.joblib"
+FERT_MODEL_PATH = BASE_DIR / "model_fertilizer.joblib"
 
 
 @st.cache_data
