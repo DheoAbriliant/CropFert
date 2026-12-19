@@ -46,9 +46,9 @@ st.write("sklearn:", sklearn.__version__, "| numpy:", numpy.__version__, "| scip
 @st.cache_resource
 def load_models(crop_model_path: Path, fert_model_path: Path):
     with open(crop_model_path, "rb") as f_crop:
-        model_crop = pickle.load(f_crop)
+        model_crop = joblib.load(f_crop)
     with open(fert_model_path, "rb") as f_fert:
-        model_fertilizer = pickle.load(f_fert)
+        model_fertilizer = joblib.load(f_fert)
     return model_crop, model_fertilizer
 
 
