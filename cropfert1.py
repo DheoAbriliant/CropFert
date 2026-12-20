@@ -51,9 +51,6 @@ def load_models(crop_model_path: Path, fert_model_path: Path, csv_path: Path):
         model_fertilizer = joblib.load(fert_model_path)
         return model_crop, model_fertilizer
     except Exception as exc:
-        st.warning(
-            f" "
-        )
         df = pd.read_csv(csv_path)
         df["Soil_color"] = df["Soil_color"].astype(str).str.strip().replace({"Red ": "Red"})
         df["Crop"] = df["Crop"].replace({
