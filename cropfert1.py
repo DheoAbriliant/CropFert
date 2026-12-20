@@ -52,8 +52,7 @@ def load_models(crop_model_path: Path, fert_model_path: Path, csv_path: Path):
         return model_crop, model_fertilizer
     except Exception as exc:
         st.warning(
-            f"Gagal memuat file model ({type(exc).__name__}). "
-            "Melatih ulang model di environment aktif..."
+            
         )
         df = pd.read_csv(csv_path)
         df["Soil_color"] = df["Soil_color"].astype(str).str.strip().replace({"Red ": "Red"})
@@ -96,7 +95,7 @@ try:
 except FileNotFoundError as exc:
     st.error(
         f"File tidak ditemukan: `{exc.filename}`. "
-        "Pastikan `crop_fertilizer_dataset.csv`, `model_crop.pkl`, dan `model_fertilizer.pkl` "
+        "Pastikan `crop_fertilizer_dataset.csv`, `model_crop.joblib`, dan `model_fertilizer.joblib` "
         "sudah di-upload ke repository yang sama dengan file aplikasi ini."
     )
     st.stop()
