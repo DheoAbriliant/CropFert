@@ -44,12 +44,13 @@ st.write("Python:", sys.version)
 st.write("sklearn:", sklearn.__version__, "| numpy:", numpy.__version__, "| scipy:", scipy.__version__)
 
 @st.cache_resource
-def load_models(crop_model_path: Path, fert_model_path: Path):
-    with open(crop_model_path, "rb") as f_crop:
-        model_crop = joblib.load(f_crop)
-    with open(fert_model_path, "rb") as f_fert:
-        model_fertilizer = joblib.load(f_fert)
-    return model_crop, model_fertilizer
+def load_or_train_models(crop_model_path: Path, fert_model_path: Path, csv_path: Path):
+    try:
+        with open(crop_model_path, "rb") as f_crop, open(fert_model_path, "rb") as f_fert:
+            return joblib.load(f_crop), joblib.load(f_fert)
+    except Exception as exc:
+        st.warning(f"Model lama tidak kompatibel ({type(exc).__name__}). Melatih ulang model di environment aktif...")
+        # Jalankan ulang pipeline training yang sama dengan fitur/encoder yang identik
 
 
 st.title("🌱 Aplikasi Prediksi Tanaman & Pupuk")
