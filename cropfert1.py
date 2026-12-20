@@ -3,6 +3,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 from sklearn.preprocessing import LabelEncoder
+from sklearn.ensemble import RandomForestClassifier
 
 st.set_page_config(
     page_title="Prediksi Tanaman & Pupuk",
@@ -44,13 +45,46 @@ st.write("Python:", sys.version)
 st.write("sklearn:", sklearn.__version__, "| numpy:", numpy.__version__, "| scipy:", scipy.__version__)
 
 @st.cache_resource
-def load_or_train_models(crop_model_path: Path, fert_model_path: Path, csv_path: Path):
+def load_models(crop_model_path: Path, fert_model_path: Path, csv_path: Path):
     try:
-        with open(crop_model_path, "rb") as f_crop, open(fert_model_path, "rb") as f_fert:
-            return joblib.load(f_crop), joblib.load(f_fert)
+        model_crop = joblib.load(crop_model_path)
+        model_fertilizer = joblib.load(fert_model_path)
+        return model_crop, model_fertilizer
     except Exception as exc:
-        st.warning(f"Model lama tidak kompatibel ({type(exc).__name__}). Melatih ulang model di environment aktif...")
-        # Jalankan ulang pipeline training yang sama dengan fitur/encoder yang identik
+        st.warning(
+            f"Gagal memuat file model ({type(exc).__name__}). "
+            "Melatih ulang model di environment aktif..."
+        )
+        df = pd.read_csv(csv_path)
+        df["Soil_color"] = df["Soil_color"].astype(str).str.strip().replace({"Red ": "Red"})
+        df["Crop"] = df["Crop"].replace({
+            "Gram": "Chickpea",
+            "Jowar": "Sorghum",
+            "Masoor": "Redlentil",
+            "Moong": "Mungbean",
+            "Tur": "Pigeonpea",
+            "Urad": "Blacklentil",
+        })
+
+        le_soil = LabelEncoder()
+        le_crop = LabelEncoder()
+        le_fert = LabelEncoder()
+
+        X = pd.DataFrame({
+            "Soil_color": le_soil.fit_transform(df["Soil_color"]),
+            "Nitrogen": df["Nitrogen"],
+            "Phosphorus": df["Phosphorus"],
+            "Potassium": df["Potassium"],
+            "pH": df["pH"],
+            "Rainfall": df["Rainfall"],
+            "Temperature": df["Temperature"],
+        })
+        y_crop = le_crop.fit_transform(df["Crop"])
+        y_fert = le_fert.fit_transform(df["Fertilizer"])
+
+        model_crop = RandomForestClassifier(random_state=42).fit(X, y_crop)
+        model_fertilizer = RandomForestClassifier(random_state=42).fit(X, y_fert)
+        return model_crop, model_fertilizer
 
 
 st.title("🌱 Aplikasi Prediksi Tanaman & Pupuk")
@@ -58,7 +92,7 @@ st.write("Atur parameter tanah dan iklim di bawah ini, lalu klik tombol prediksi
 
 try:
     le_soil, le_crop, le_fert = load_encoders(DATA_PATH)
-    model_crop, model_fertilizer = load_models(CROP_MODEL_PATH, FERT_MODEL_PATH)
+    model_crop, model_fertilizer = load_models(CROP_MODEL_PATH, FERT_MODEL_PATH, DATA_PATH)
 except FileNotFoundError as exc:
     st.error(
         f"File tidak ditemukan: `{exc.filename}`. "
